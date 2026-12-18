@@ -11,7 +11,7 @@ const ui = fs.readFileSync(path.join(root, "scripts", "proxy-ui.js"), "utf8");
 const block = `\n<script>\n${ui}\n</script>\n`;
 
 // 幂等：已注入则先移除旧块
-const marker = "/* 小Git书 Android 版 - 网络代理设置面板";
+const marker = "/* Android 版 - 网络代理设置面板";
 if (html.includes(marker)) {
   const start = html.lastIndexOf("<script>", html.indexOf(marker));
   const end = html.indexOf("</script>", start) + "</script>".length;

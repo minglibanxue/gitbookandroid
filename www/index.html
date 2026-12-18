@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>小Git书 · 发现开源好物</title>
+    <title>发现开源好物</title>
     <style>* {
   box-sizing: border-box;
 }
@@ -1061,7 +1061,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
   </head>
   <body>
     <header>
-      <a class="logo" href="/" onclick="event.preventDefault()" data-act="home" aria-label="小Git书首页">
+      <a class="logo" href="/" onclick="event.preventDefault()" data-act="home" aria-label="首页">
         <svg width="143" height="44" viewBox="0 0 143 44" aria-hidden="true">
           <defs>
             <linearGradient id="logo-rainbow" x1="0%" y1="15%" x2="100%" y2="85%">
@@ -1127,13 +1127,11 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
     <dialog></dialog>
     <dialog id="notice" aria-labelledby="noticeTitle">
       <div class="notice-body">
-        <strong>小Git书 · RED.git</strong>
         <h2 id="noticeTitle">使用与隐私声明</h2>
-        <p>小Git书由 bigww41 维护，用于发现公开的 GitHub 项目。项目、图片和商标归各自权利人所有。内容筛选可能遗漏或误判，外部链接和代码请自行核实。未成年人请在监护人指导下使用。</p>
+        <p>本应用用于发现公开的 GitHub 项目。项目、图片和商标归各自权利人所有。内容筛选可能遗漏或误判，外部链接和代码请自行核实。未成年人请在监护人指导下使用。</p>
         <p><b>联网范围</b>　网页版由 GitHub Pages 托管。浏览时 GitHub 和精选图片来源站点可收到 IP 地址等网络信息。搜索词、筛选条件和启用个性化后的推荐主题会发往 GitHub，部分服务位于境外。</p>
         <p><b>本机数据</b>　收藏、点赞、留言、关注、设置及 AI 用量保存在当前浏览器，直到自行清除或浏览器移除。可随时在设置中更改选择、清空本机数据。</p>
         <p><b>可选 AI</b>　使用 AI 时，需求、提示词、相关项目摘要及启用个性化后的偏好可能发送至 DeepSeek 或自选接口。自动 AI 推荐另需开启，会发送互动摘要。密钥仅本次页面使用。请勿输入敏感信息，生成结果请核实。</p>
-        <p>本站原创代码采用 MIT 许可。<a href="https://github.com/bigww41/xiaogit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可全文</a> · <a href="https://github.com/bigww41/xiaogit/issues/new" target="_blank" rel="noopener noreferrer">内容举报与反馈</a>（公开，请勿提交个人信息）</p>
         <div class="prefs" id="firstChoices">
           <label><input type="checkbox" id="firstPersonal">个性化推荐</label>
           <small>根据收藏、点赞、关注和已有浏览记录调整排序及检索主题。</small>
@@ -1146,7 +1144,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
     <dialog id="erase" aria-labelledby="eraseTitle">
       <div class="notice-body">
         <h2 id="eraseTitle">清除全部个人数据？</h2>
-        <p>将删除当前浏览器中小Git书的收藏、留言、历史、活动、偏好、配置、调用记录和本次页面密钥。此操作无法撤销。其他设备、已导出的文件、第三方记录和服务器环境变量不受影响。</p>
+        <p>将删除当前浏览器中的收藏、留言、历史、活动、偏好、配置、调用记录和本次页面密钥。此操作无法撤销。其他设备、已导出的文件、第三方记录和服务器环境变量不受影响。</p>
         <small id="eraseError" role="alert"></small>
       </div>
       <footer><button id="cancelErase" class="pill">取消</button><button id="confirmErase" class="primary">确认清除</button></footer>
@@ -1983,7 +1981,7 @@ $("#confirmErase").onclick = async () => {
     }
     reloadClean();
   } catch {
-    $("#eraseError").textContent = "未能完成清除，请关闭其他小Git书页面后重试，或在浏览器中清除本站数据。";
+    $("#eraseError").textContent = "未能完成清除，请关闭其他页面后重试，或在浏览器中清除本站数据。";
     $("#confirmErase").disabled = false;
   }
 };
@@ -2479,7 +2477,7 @@ function recommendationScript() {
     2,
   );
   return [
-    "// 小Git书 · 本机权重快照。传入含 id、topics、stars 字段的项目数组。",
+    "// 本机权重快照。传入含 id、topics、stars 字段的项目数组。",
     "const editorial=" + JSON.stringify(editorial) + ";",
     "const validTag=" + validTag.toString() + ";",
     tagsOf.toString(),
@@ -2641,7 +2639,7 @@ function menu() {
           (i === 4 ? "<hr>" : i === 7 ? '<div style="flex:1"></div>' : "") +
           `<button title="${t}" aria-label="${t}" data-nav="${t}" class="${t === page ? "active" : ""}">${icon(n)}${t}</button>`,
       )
-      .join("") + "<small>小Git书　·　RED.git</small>";
+      .join("");
   icons();
 }
 const poster = (x) =>
@@ -2875,7 +2873,7 @@ function boardRank(items, r) {
 function boardScript(input) {
   const r = boardRules(input);
   return [
-    "// 小Git书自定义查询。用 query() 查询 GitHub，传入 {id, desc, topics, stars} 数组进行排名。",
+    "// 自定义查询。用 query() 查询 GitHub，传入 {id, desc, topics, stars} 数组进行排名。",
     "export const rules=" + JSON.stringify(r, null, 2) + ";",
     boardQuery.toString(),
     boardRank.toString(),
@@ -4206,7 +4204,7 @@ function showGuide() {
       dialog.classList.add("example-detail");
       dialog.show();
     } else if (!example) closeExample();
-    $("#guideStep").textContent = `小Git书 · ${step + 1} / ${steps.length}`;
+    $("#guideStep").textContent = `使用引导 · ${step + 1} / ${steps.length}`;
     $("#guideTitle").textContent = title;
     $("#guideText").textContent = description;
     $("#previous").disabled = step === 0;
@@ -4264,7 +4262,7 @@ if (firstVisit) showGuide();
 </script>
   
 <script>
-/* 小Git书 Android 版 - 网络代理设置面板（由 prepare-web.mjs 注入）
+/* Android 版 - 网络代理设置面板（由 prepare-web.mjs 注入）
  * 仅在“设置”页的“调用记录”下方显示“网络代理”区块；首页与其他页面不显示。
  * 不添加任何悬浮按钮或弹窗。默认 http://127.0.0.1:7890；
  * 配置写入原生 AppProxy 插件并持久化。
@@ -4342,7 +4340,7 @@ if (firstVisit) showGuide();
   /* 主内容让出底部 Tab 高度，去掉左侧留白 */
   main{margin-left:0!important;padding:64px 10px 74px!important}
 
-  /* 顶部 header：去掉品牌 Logo（小猫+小Git书）与右上角小猫头像，搜索框占满 */
+  /* 顶部 header：去掉品牌 Logo 与右上角头像，搜索框占满 */
   header{padding-left:12px!important;padding-right:12px!important}
   header .logo{display:none!important}
   header .account .avatar{display:none!important}
@@ -4450,69 +4448,3 @@ if (firstVisit) showGuide();
 </script>
 </body>
 </html>
-
-<!--
-MIT License
-
-Copyright (c) 2026 bigww41
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial
-portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
-EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-ISC License
-
-Copyright (c) 2026 Lucide Icons and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
----
-
-The following Lucide icons are derived from the Feather project:
-
-airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
-
-The MIT License (MIT) (for the icons listed above)
-
-Copyright (c) 2013-present Cole Bemis
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
--->

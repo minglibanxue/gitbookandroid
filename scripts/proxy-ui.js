@@ -1,4 +1,4 @@
-/* 小Git书 Android 版 - 网络代理设置面板（由 prepare-web.mjs 注入）
+/* Android 版 - 网络代理设置面板（由 prepare-web.mjs 注入）
  * 仅在“设置”页的“调用记录”下方显示“网络代理”区块；首页与其他页面不显示。
  * 不添加任何悬浮按钮或弹窗。默认 http://127.0.0.1:7890；
  * 配置写入原生 AppProxy 插件并持久化。
@@ -76,7 +76,7 @@
   /* 主内容让出底部 Tab 高度，去掉左侧留白 */
   main{margin-left:0!important;padding:64px 10px 74px!important}
 
-  /* 顶部 header：去掉品牌 Logo（小猫+小Git书）与右上角小猫头像，搜索框占满 */
+  /* 顶部 header：去掉品牌 Logo 与右上角头像，搜索框占满 */
   header{padding-left:12px!important;padding-right:12px!important}
   header .logo{display:none!important}
   header .account .avatar{display:none!important}

@@ -1,7 +1,7 @@
 {
   "name": "gitbookandroid",
   "version": "1.0.0",
-  "description": "小Git书 Android 版 - Capacitor 封装，GitHub Actions 云端构建",
+  "description": "开源发现 Android 版 - Capacitor 封装，GitHub Actions 云端构建",
   "private": true,
   "type": "module",
   "scripts": {

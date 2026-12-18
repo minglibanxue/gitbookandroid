@@ -1,6 +1,6 @@
 {
   "appId": "com.minglibanxue.gitbookandroid",
-  "appName": "小Git书",
+  "appName": "开源发现",
   "webDir": "www",
   "android": {
     "allowMixedContent": true
