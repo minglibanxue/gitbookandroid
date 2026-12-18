@@ -1168,6 +1168,8 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
     <dialog id="share" aria-labelledby="shareTitle">
       <div class="notice-body">
         <h2 id="shareTitle">分享项目</h2>
+        <div class="row"><label for="repoName">仓库名称</label><button class="pill" data-copy="repoName">复制名称</button></div>
+        <textarea id="repoName" aria-label="仓库名称" rows="2" readonly></textarea>
         <div class="row"><label for="repoUrl">仓库地址</label><button class="pill" data-copy="repoUrl">复制地址</button></div>
         <textarea id="repoUrl" aria-label="仓库地址" rows="2" readonly></textarea>
         <div class="row"><label for="installPrompt">Agent 安装提示词</label><button class="pill" data-copy="installPrompt">复制提示词</button></div>
@@ -1775,23 +1777,17 @@ const btn = (a, n, t = "", c = "") =>
   `<button data-act="${a}" class="${c}" title="${t || a}">${n ? icon(n) : ""}${t}</button>`;
 const cats = [
     "推荐",
-    "人工智能",
-    "硬件",
-    "游戏",
+    "AI",
     "效率",
-    "设计",
     "编程",
-    "趣味",
+    "教育",
   ],
   topics = [
     "",
     "artificial-intelligence",
-    "hardware",
-    "game",
     "productivity",
-    "design",
     "programming",
-    "fun",
+    "education",
   ];
 const nav = {
   发现: "compass",
@@ -4237,6 +4233,7 @@ function showGuide() {
 }
 function showShare(x) {
   const url = "https://github.com/" + x.id;
+  $("#repoName").value = name(x);
   $("#repoUrl").value = url;
   $("#installPrompt").value = `请帮我在本机安装并验证 ${url} 。先阅读 README 和官方安装说明，检查我的系统和依赖，选择适合的安装方式。优先使用独立目录或隔离环境，保留已有文件。涉及管理员权限、密钥或覆盖数据时先向我确认。安装后请做一次最小运行测试，告诉我如何使用和卸载。如果项目不支持本机安装，请说明原因和可用方案。`;
   $("#copyStatus").textContent = "";

@@ -70,6 +70,8 @@
   aside button:nth-child(4) svg{color:inherit!important}
   aside hr,aside small{display:none!important}
   aside>div[style*="flex"]{display:none!important}
+  /* 顶部已有设置入口，底部“设置”项隐藏 */
+  aside button[data-nav="设置"]{display:none!important}
 
   /* 主内容让出底部 Tab 高度，去掉左侧留白 */
   main{margin-left:0!important;padding:64px 10px 74px!important}
@@ -94,7 +96,8 @@
   .meta{margin:0 2px!important;font-size:11px!important;gap:5px!important;color:#8a8a93!important}
   .meta img,.face{width:19px!important;height:19px!important}
   .meta svg{width:15px!important;height:15px!important}
-  .repo{font-size:12px!important;font-weight:600!important;left:9px!important;bottom:8px!important}
+  /* 卡片封面左下的仓库名去掉（卡片底部标题处已显示项目名） */
+  .cover>.repo{display:none!important}
   .tag{top:8px!important;right:8px!important;font-size:11px!important}
   .card,.list,.grid{gap:10px!important}
 
