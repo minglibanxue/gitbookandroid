@@ -1,7 +1,7 @@
-/* 小Git书 Android 版 - 网络代理设置（由 prepare-web.mjs 注入）
- * 1) 在“设置”页顶部注入“网络代理”区块（随页面渲染自动出现）
- * 2) 右下角保留 ⚙ 悬浮按钮作为快捷入口
- * 3) 默认 http://127.0.0.1:7890；配置写入原生 AppProxy 插件并持久化
+/* 小Git书 Android 版 - 网络代理设置面板（由 prepare-web.mjs 注入）
+ * 仅在“设置”页的“调用记录”下方显示“网络代理”区块；首页与其他页面不显示。
+ * 不添加任何悬浮按钮或弹窗。默认 http://127.0.0.1:7890；
+ * 配置写入原生 AppProxy 插件并持久化。
  */
 (function () {
   const DEFAULT = "http://127.0.0.1:7890";
@@ -30,8 +30,7 @@
       cfg.url = r.url || DEFAULT;
     } catch (e) { console.warn(e); }
   }
-  async function save(next) {
-    if (next) { cfg.enabled = next.enabled; cfg.url = next.url; }
+  async function save() {
     const p = plugin();
     if (p) {
       try { await p.setConfig({ enabled: cfg.enabled, url: cfg.url }); }
@@ -40,45 +39,72 @@
     try { localStorage.setItem("xgit_proxy_url", cfg.url); localStorage.setItem("xgit_proxy_enabled", String(cfg.enabled)); } catch (e) {}
   }
 
-  const css = `
-  #xgit-proxy-fab{position:fixed;right:14px;bottom:16px;z-index:9999;width:42px;height:42px;border-radius:50%;
-    border:1px solid rgba(128,128,128,.35);background:var(--bg,#fff);color:var(--mut,#555);font-size:19px;
-    box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center}
-  #xgit-proxy-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10000;width:min(92vw,420px);
-    background:var(--bg,#fff);color:var(--fg,#222);border:1px solid rgba(128,128,128,.35);border-radius:14px;
-    padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.6}
-  #xgit-proxy-panel h3{margin:0 0 12px;font-size:16px}
-  #xgit-proxy-panel label{display:flex;align-items:center;gap:8px;margin:10px 0}
-  #xgit-proxy-panel input[type=text]{flex:1;min-width:0;padding:8px 10px;border:1px solid rgba(128,128,128,.45);
-    border-radius:8px;background:transparent;color:inherit;font-size:14px}
-  #xgit-proxy-panel .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  #xgit-proxy-panel button{padding:8px 14px;border-radius:8px;border:1px solid rgba(128,128,128,.45);
-    background:transparent;color:inherit;cursor:pointer;font-size:14px}
-  #xgit-proxy-panel button.primary{background:#ff2848;color:#fff;border-color:#ff2848}
-  #xgit-proxy-panel .hint{font-size:12px;opacity:.72;margin-top:10px}
-  #xgit-proxy-mask{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.4)}
-  .px-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .px-row input[type=text]{flex:1;min-width:160px;padding:8px 10px;border:1px solid rgba(128,128,128,.45);
-    border-radius:8px;background:transparent;color:inherit;font-size:14px}
-  .px-saved{color:#04a763;font-size:12px}`;
-
-  /* Android 版：整体字号调小一档、间距收紧，缓解“字太大、铺得满” */
-  const compactCss = `
+  // ===== Android 版样式：小红书风格（底部导航 + 双栏卡片）+ 代理区块 + 字体紧凑 =====
+  const androidCss = `
+  /* --- 字体紧凑：缓解“字太大、铺得满” --- */
   html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
   body{font-size:13px!important}
-  header{height:auto!important;min-height:0!important}
-  .side{padding-top:6px!important;padding-bottom:6px!important}
-  .side a,.side button{padding:6px 10px!important;font-size:13px!important}
-  main{padding-top:56px!important}
-  .card,.list,.grid{gap:10px!important}
-  h1{font-size:22px!important}
+  h1{font-size:21px!important}
   h2{font-size:18px!important}
-  h3{font-size:16px!important}
+  h3{font-size:15px!important}
   p{line-height:1.5!important}
-  @media (max-width:650px){
-    body{font-size:12px!important}
-    h1{font-size:20px!important}
-  }`;
+
+  /* --- 左侧导航改底部 Tab 栏（小红书样式） --- */
+  aside{
+    top:auto!important;left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:58px!important;padding:0 2px!important;
+    flex-direction:row!important;align-items:center!important;justify-content:space-around!important;
+    gap:0!important;overflow:visible!important;
+    background:#fff!important;border-top:1px solid rgba(0,0,0,.08)!important;
+    box-shadow:0 -2px 14px rgba(0,0,0,.06)!important;z-index:50!important;
+  }
+  aside button{
+    flex:1 1 0!important;min-width:0!important;padding:6px 1px 5px!important;
+    flex-direction:column!important;justify-content:center!important;align-items:center!important;
+    gap:2px!important;border-radius:0!important;font-size:10px!important;line-height:1.2!important;
+    font-weight:500!important;color:#8a8a93!important;white-space:nowrap!important;
+  }
+  aside button svg{width:21px!important;height:21px!important}
+  aside button.active{background:transparent!important;color:var(--red)!important;font-weight:600!important}
+  aside button.active svg{stroke:var(--red)!important}
+  aside button:nth-child(4) svg{color:inherit!important}
+  aside hr,aside small{display:none!important}
+  aside>div[style*="flex"]{display:none!important}
+
+  /* 主内容让出底部 Tab 高度，去掉左侧留白 */
+  main{margin-left:0!important;padding:64px 10px 74px!important}
+
+  /* 顶部 header：去掉品牌 Logo（小猫+小Git书）与右上角小猫头像，搜索框占满 */
+  header{padding-left:12px!important;padding-right:12px!important}
+  header .logo{display:none!important}
+  header .account .avatar{display:none!important}
+  header #search{flex:1!important}
+  header #search input{flex:1!important;min-width:0!important}
+
+  /* --- 双栏瀑布流卡片（小红书风格） --- */
+  #feed{padding:0!important}
+  .feed-group{gap:9px!important}
+  article{margin-bottom:13px!important}
+  .cover{border-radius:10px!important}
+  .cover:after{background:linear-gradient(transparent 70%,#05051180)!important}
+  article h3{font-size:14px!important;line-height:1.35!important;margin:7px 2px 6px!important;
+    font-weight:700!important;color:#1d1d21!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .summary{display:none!important}
+  .meta{margin:0 2px!important;font-size:11px!important;gap:5px!important;color:#8a8a93!important}
+  .meta img,.face{width:19px!important;height:19px!important}
+  .meta svg{width:15px!important;height:15px!important}
+  .repo{font-size:12px!important;font-weight:600!important;left:9px!important;bottom:8px!important}
+  .tag{top:8px!important;right:8px!important;font-size:11px!important}
+  .card,.list,.grid{gap:10px!important}
+
+  /* --- 代理区块样式（设置页内） --- */
+  #xgit-proxy-settings{padding-top:14px!important;margin-top:6px!important;border-top:1px solid #eee!important}
+  #xgit-proxy-settings h3{font-size:15px!important}
+  #xgit-proxy-settings .px-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #xgit-proxy-settings .px-row input[type=text]{flex:1;min-width:150px;padding:8px 10px;
+    border:1px solid rgba(128,128,128,.45);border-radius:8px;background:transparent;color:inherit;font-size:13px}
+  #xgit-proxy-settings .px-saved{color:#04a763;font-size:12px}`;
 
   const hintText = `手机 Clash（FLClash）：在 FLClash 开 VPN 后，此处请<b>关闭代理</b>，无需填地址。<br>
     电脑 Clash：勾选启用，填电脑局域网 IP（如 http://192.168.1.5:7890），模拟器可用 http://10.0.2.2:7890。<br>
@@ -98,16 +124,17 @@
   }
 
   function injectIntoSettings() {
-    const topbar = document.getElementById("top") || document.querySelector("header") || document.body;
-    if (!topbar) return;
-    // 找到“隐私与数据”所在 prefs 区块，插到它前面；找不到则插到 topbar 最前
     if (document.getElementById("xgit-proxy-settings")) return;
-    const heads = Array.from(topbar.querySelectorAll("h3"));
-    const privacy = heads.find(h => (h.textContent || "").includes("隐私与数据"));
-    const anchor = privacy ? privacy.closest(".prefs") : null;
+    const host = document.getElementById("top") || document.body;
+    if (!host) return;
+    // 只在设置页注入：寻找“调用记录”标题；首页等其他页面没有此标题，直接跳过
+    const logHead = Array.from(host.querySelectorAll("h3"))
+      .find((h) => (h.textContent || "").includes("调用记录"));
+    if (!logHead) return;
+    // 插到“调用记录”所在 panel 的末尾（即调用记录日志下方 = 设置页最后）
+    const panel = logHead.closest(".panel") || logHead.parentElement;
     const block = buildSettingsBlock();
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(block, anchor);
-    else topbar.insertBefore(block, topbar.firstChild);
+    panel.appendChild(block);
 
     const on = block.querySelector("#px-on");
     const url = block.querySelector("#px-url");
@@ -123,54 +150,19 @@
     };
   }
 
-  function ensureFab() {
-    if (document.getElementById("xgit-proxy-fab")) return;
-    const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
-    const compact = document.createElement("style"); compact.textContent = compactCss; document.head.appendChild(compact);
-
-    const fab = document.createElement("button");
-    fab.id = "xgit-proxy-fab"; fab.title = "网络代理"; fab.textContent = "⚙";
-    document.body.appendChild(fab);
-
-    const mask = document.createElement("div"); mask.id = "xgit-proxy-mask"; mask.hidden = true; document.body.appendChild(mask);
-    const panel = document.createElement("div"); panel.id = "xgit-proxy-panel"; panel.hidden = true;
-    panel.innerHTML = `
-      <h3>网络代理设置</h3>
-      <label><input type="checkbox" id="xgit-proxy-on" /> 启用代理</label>
-      <label><input type="text" id="xgit-proxy-url" placeholder="${DEFAULT}" /></label>
-      <div class="hint">${hintText}</div>
-      <div class="row">
-        <button class="primary" id="xgit-proxy-save">保存</button>
-        <button id="xgit-proxy-close">取消</button>
-      </div>`;
-    document.body.appendChild(panel);
-
-    function open() {
-      document.getElementById("xgit-proxy-on").checked = cfg.enabled;
-      document.getElementById("xgit-proxy-url").value = cfg.url;
-      panel.hidden = false; mask.hidden = false;
-    }
-    function close() { panel.hidden = true; mask.hidden = true; }
-    fab.onclick = open;
-    mask.onclick = close;
-    document.getElementById("xgit-proxy-close").onclick = close;
-    document.getElementById("xgit-proxy-save").onclick = async function () {
-      await save({ enabled: document.getElementById("xgit-proxy-on").checked, url: document.getElementById("xgit-proxy-url").value.trim() || DEFAULT });
-      close();
-      injectIntoSettings(); // 同步设置页显示
-      alert("代理设置已保存，请完全退出并重新打开应用使其生效。");
-    };
+  function injectStyles() {
+    if (document.getElementById("xgit-android-style")) return;
+    const style = document.createElement("style");
+    style.id = "xgit-android-style";
+    style.textContent = androidCss;
+    document.head.appendChild(style);
   }
 
   function boot() {
-    ensureFab();
+    injectStyles();
     load().then(() => { injectIntoSettings(); });
-    // 监听设置页渲染：进入“设置”后 topbar 内容变化，重新注入代理区块
     const target = document.getElementById("top") || document.body;
-    const obs = new MutationObserver(() => {
-      if (window.location) { /* noop */ }
-      injectIntoSettings();
-    });
+    const obs = new MutationObserver(() => { injectIntoSettings(); });
     obs.observe(target, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

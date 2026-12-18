@@ -2738,8 +2738,8 @@ function draw(items) {
   impressions.disconnect();
   list = items.filter((x) => x && !has("hide", x));
   const count = Math.max(
-    1,
-    Math.min(6, Math.floor((feed.clientWidth + 25) / 240)),
+    2,
+    Math.min(6, Math.floor((feed.clientWidth + 25) / 170)),
   );
   // Separate masonry grids keep the divider below even the tallest column.
   feed.replaceChildren();
