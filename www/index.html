@@ -2774,7 +2774,7 @@ function drawBatch(items, count, offset) {
     if (mixed) h = 0.92;
     container.insertAdjacentHTML(
       "beforeend",
-      `<article data-id="${x.id}" tabindex="0"><div class="cover" style="aspect-ratio:1/${h}"><div class="art">${pic(x)}</div><div class="tag row">${icon("star")}${stars(x)}</div>${btn("不感兴趣", "eye-off", "", "dots")}<span class="repo">${page === "热榜" ? "#" + (i + 1) + "  " : ""}${esc(name(x))}</span></div><h3>${esc(x.title)}</h3>${x.title === name(x) && x.desc ? `<div class="summary">${esc(x.desc)}</div>` : ""}<div class="meta">${authorButton(x)}${btn("点赞", "heart", has("like", x) ? "已赞" : "", "push " + (has("like", x) ? "on" : ""))}</div></article>`,
+      `<article data-id="${x.id}" tabindex="0"><div class="cover" style="aspect-ratio:1/${h}"><div class="art">${pic(x)}</div>${btn("收藏", "bookmark", "", "card-fav" + (has("save", x) ? " on" : ""))}<div class="tag row">${icon("star")}${stars(x)}</div>${btn("不感兴趣", "eye-off", "", "dots")}<span class="repo">${page === "热榜" ? "#" + (i + 1) + "  " : ""}${esc(name(x))}</span></div><h3>${esc(x.title)}</h3>${x.title === name(x) && x.desc ? `<div class="summary">${esc(x.desc)}</div>` : ""}<div class="meta">${authorButton(x)}${btn("点赞", "heart", has("like", x) ? "已赞" : "", "push " + (has("like", x) ? "on" : ""))}</div></article>`,
     );
     if (state.recording) impressions.observe(container.lastChild);
     if (!x.imgs.length && !x.loaded && !seed.includes(x))
@@ -4365,6 +4365,15 @@ if (firstVisit) showGuide();
   /* 卡片封面左下的仓库名去掉（卡片底部标题处已显示项目名） */
   .cover>.repo{display:none!important}
   .tag{top:8px!important;right:8px!important;font-size:11px!important}
+  /* 卡片左上本地收藏按钮（与右侧星星对称），免进详情 */
+  .cover>.card-fav{position:absolute!important;z-index:3;left:8px!important;top:8px!important;
+    right:auto!important;bottom:auto!important;opacity:1!important;
+    width:30px!important;height:30px!important;padding:7px!important;border-radius:50%!important;
+    background:rgba(17,17,24,.5)!important;backdrop-filter:blur(8px)!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important}
+  .cover>.card-fav svg{width:15px!important;height:15px!important;stroke:#fff!important;fill:none!important}
+  .cover>.card-fav.on{background:rgba(255,40,72,.92)!important}
+  .cover>.card-fav.on svg{fill:#fff!important;stroke:#fff!important}
   .card,.list,.grid{gap:10px!important}
 
   /* --- 代理区块样式（设置页内） --- */

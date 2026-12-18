@@ -2774,7 +2774,7 @@ function drawBatch(items, count, offset) {
     if (mixed) h = 0.92;
     container.insertAdjacentHTML(
       "beforeend",
-      `<article data-id="${x.id}" tabindex="0"><div class="cover" style="aspect-ratio:1/${h}"><div class="art">${pic(x)}</div><div class="tag row">${icon("star")}${stars(x)}</div>${btn("不感兴趣", "eye-off", "", "dots")}<span class="repo">${page === "热榜" ? "#" + (i + 1) + "  " : ""}${esc(name(x))}</span></div><h3>${esc(x.title)}</h3>${x.title === name(x) && x.desc ? `<div class="summary">${esc(x.desc)}</div>` : ""}<div class="meta">${authorButton(x)}${btn("点赞", "heart", has("like", x) ? "已赞" : "", "push " + (has("like", x) ? "on" : ""))}</div></article>`,
+      `<article data-id="${x.id}" tabindex="0"><div class="cover" style="aspect-ratio:1/${h}"><div class="art">${pic(x)}</div>${btn("收藏", "bookmark", "", "card-fav" + (has("save", x) ? " on" : ""))}<div class="tag row">${icon("star")}${stars(x)}</div>${btn("不感兴趣", "eye-off", "", "dots")}<span class="repo">${page === "热榜" ? "#" + (i + 1) + "  " : ""}${esc(name(x))}</span></div><h3>${esc(x.title)}</h3>${x.title === name(x) && x.desc ? `<div class="summary">${esc(x.desc)}</div>` : ""}<div class="meta">${authorButton(x)}${btn("点赞", "heart", has("like", x) ? "已赞" : "", "push " + (has("like", x) ? "on" : ""))}</div></article>`,
     );
     if (state.recording) impressions.observe(container.lastChild);
     if (!x.imgs.length && !x.loaded && !seed.includes(x))

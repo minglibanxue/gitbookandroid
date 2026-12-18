@@ -99,6 +99,15 @@
   /* 卡片封面左下的仓库名去掉（卡片底部标题处已显示项目名） */
   .cover>.repo{display:none!important}
   .tag{top:8px!important;right:8px!important;font-size:11px!important}
+  /* 卡片左上本地收藏按钮（与右侧星星对称），免进详情 */
+  .cover>.card-fav{position:absolute!important;z-index:3;left:8px!important;top:8px!important;
+    right:auto!important;bottom:auto!important;opacity:1!important;
+    width:30px!important;height:30px!important;padding:7px!important;border-radius:50%!important;
+    background:rgba(17,17,24,.5)!important;backdrop-filter:blur(8px)!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important}
+  .cover>.card-fav svg{width:15px!important;height:15px!important;stroke:#fff!important;fill:none!important}
+  .cover>.card-fav.on{background:rgba(255,40,72,.92)!important}
+  .cover>.card-fav.on svg{fill:#fff!important;stroke:#fff!important}
   .card,.list,.grid{gap:10px!important}
 
   /* --- 代理区块样式（设置页内） --- */
