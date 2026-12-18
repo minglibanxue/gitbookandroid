@@ -1,0 +1,11 @@
+{
+  "appId": "com.minglibanxue.gitbookandroid",
+  "appName": "小Git书",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
