@@ -4327,9 +4327,28 @@ if (firstVisit) showGuide();
   #xgit-proxy-panel .hint{font-size:12px;opacity:.72;margin-top:10px}
   #xgit-proxy-mask{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.4)}`;
 
+  /* Android 版：整体字号调小一档、间距收紧，缓解“字太大、铺得满” */
+  const compactCss = `
+  html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+  body{font-size:13px!important}
+  header{height:auto!important;min-height:0!important}
+  .side{padding-top:6px!important;padding-bottom:6px!important}
+  .side a,.side button{padding:6px 10px!important;font-size:13px!important}
+  main{padding-top:56px!important}
+  .card,.list,.grid{gap:10px!important}
+  h1{font-size:22px!important}
+  h2{font-size:18px!important}
+  h3{font-size:16px!important}
+  p{line-height:1.5!important}
+  @media (max-width:650px){
+    body{font-size:12px!important}
+    h1{font-size:20px!important}
+  }`;
+
   function ensureDom() {
     if (document.getElementById("xgit-proxy-fab")) return;
     const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
+    const compact = document.createElement("style"); compact.textContent = compactCss; document.head.appendChild(compact);
 
     const fab = document.createElement("button");
     fab.id = "xgit-proxy-fab"; fab.title = "网络代理"; fab.textContent = "⚙";
@@ -4341,8 +4360,9 @@ if (firstVisit) showGuide();
       <h3>网络代理设置</h3>
       <label><input type="checkbox" id="xgit-proxy-on" /> 启用代理</label>
       <label><input type="text" id="xgit-proxy-url" placeholder="${DEFAULT}" /></label>
-      <div class="hint">默认 127.0.0.1:7890。手机上请填电脑的局域网 IP（如 http://192.168.1.5:7890），
-      模拟器可尝试 http://10.0.2.2:7890。留空或关闭则不走代理。修改后需重启应用生效。</div>
+      <div class="hint">用手机上的 Clash（如 FLClash）：请在那边开启 VPN，并在此<b>关闭代理</b>，重启应用即可，无需填地址。<br>
+      用电脑上的 Clash：勾选启用，填电脑局域网 IP（如 http://192.168.1.5:7890），模拟器可用 http://10.0.2.2:7890。<br>
+      默认 127.0.0.1:7890 仅当代理与本 App 在同一设备时有效。修改后需重启应用生效。</div>
       <div class="row">
         <button class="primary" id="xgit-proxy-save">保存</button>
         <button id="xgit-proxy-close">取消</button>

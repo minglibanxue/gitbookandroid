@@ -12,5 +12,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AppProxyPlugin.class);
         AppProxyPlugin.restore(this);
         super.onCreate(savedInstanceState);
+
+        // 固定网页缩放为 100%，避免继承系统字体缩放导致“字太大、排版被撑开”。
+        getBridge().getWebView().getSettings().setTextZoom(100);
     }
 }
